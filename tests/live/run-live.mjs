@@ -141,14 +141,14 @@ try {
     return page.evaluate(() => window.sfPlayed);
   };
   const played = (name, got, want) => check(name, JSON.stringify(got.map(({ type, duration }) => ({ type, duration }))) === JSON.stringify(want), JSON.stringify(got));
-  /** Colour at the middle of the map. */
+  /** Colour of the map, above the "Game Paused" banner that darkens its middle. */
   const colour = async (page, file) => {
     const png = await page.screenshot({ path: file ? join(SHOTS, file) : undefined });
     return page.evaluate(async src => {
       const img = new Image(); img.src = src; await img.decode();
       const c = Object.assign(document.createElement("canvas"), { width: img.width, height: img.height });
       const g = c.getContext("2d"); g.drawImage(img, 0, 0);
-      return [...g.getImageData(600, 450, 1, 1).data].slice(0, 3);
+      return [...g.getImageData(600, 250, 1, 1).data].slice(0, 3);
     }, `data:image/png;base64,${png.toString("base64")}`);
   };
 
@@ -197,7 +197,7 @@ try {
   played("and back again", await go(page, "SF Red"), [{ type: "fade", duration: 1500 }]);
   const red = await colour(page, "1-before.png");
 
-  // Halfway through a slow fade, the middle of the map is a mix of the two scenes.
+  // Halfway through a slow fade, the map is a mix of the two scenes.
   await page.evaluate(MOD => game.settings.set(MOD, "duration", 6), MOD);
   await page.evaluate(() => { game.scenes.getName("SF Blue").view(); });
   await page.waitForFunction(() => canvas.scene?.name === "SF Blue" && canvas.transition.isRunning, null, { timeout: 60000 });
