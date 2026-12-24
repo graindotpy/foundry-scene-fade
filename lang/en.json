@@ -1,0 +1,8 @@
+{
+  "GSSF": {
+    "Settings": {
+      "Style": { "Name": "Transition style", "Hint": "The transition played when a scene has none of its own. A scene with its own Transition Type keeps it." },
+      "Duration": { "Name": "Transition length (seconds)", "Hint": "How long the transition takes for scenes that have none of their own." }
+    }
+  }
+}
